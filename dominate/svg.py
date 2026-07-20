@@ -341,7 +341,7 @@ class feMorphology(svg_tag):
   pass
 
 class feOffset(svg_tag):
-  pass
+    is_single = True
 
 class feSpecularLighting(svg_tag):
   pass
