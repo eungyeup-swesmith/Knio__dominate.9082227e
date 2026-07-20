@@ -67,7 +67,8 @@ class svg_tag(html_tag):
 
 
 class svg(svg_tag):
-  pass
+    def __new__(cls, *args, **kwargs):
+        return object.__new__(svg_tag)
 
 
 class animate(svg_tag):
