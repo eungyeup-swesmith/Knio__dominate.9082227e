@@ -8,7 +8,7 @@ the License, or (at your option) any later version.
 
 Dominate is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+MERCHANTABILITY or FITNESS a particular PURPOSE.  See the
 GNU Lesser General Public License for more details.
 
 You should have received a copy of the GNU Lesser General
@@ -372,8 +372,7 @@ class dom_tag(object):
     for attribute, value in sorted(self.attributes.items()):
       if value in (False, None):
         continue
-      val = unicode(value) if isinstance(value, util.text) and not value.escape else util.escape(unicode(value), True)
-      sb.append(' %s="%s"' % (attribute, val))
+      sb.append(' %s="%s"' % (attribute, util.escape(unicode(value), True)))
 
     sb.append(' />' if self.is_single and xhtml else '>')
 
