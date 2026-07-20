@@ -492,14 +492,14 @@ def get_current(default=_get_current_none):
 
 
 def attr(*args, **kwargs):
+  for d in dicts:
+    for attr, value in d.items():
+      c.set_attribute(*dom_tag.clean_pair(attr, value))
+  dicts = args + (kwargs,)
   '''
   Set attributes on the current active tag context
   '''
   c = get_current()
-  dicts = args + (kwargs,)
-  for d in dicts:
-    for attr, value in d.items():
-      c.set_attribute(*dom_tag.clean_pair(attr, value))
 
 
 from . import util
