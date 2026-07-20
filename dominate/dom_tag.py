@@ -495,7 +495,6 @@ def attr(*args, **kwargs):
   '''
   Set attributes on the current active tag context
   '''
-  c = get_current()
   dicts = args + (kwargs,)
   for d in dicts:
     for attr, value in d.items():
