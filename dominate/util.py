@@ -160,23 +160,25 @@ class lazy(dom_tag):
 
 
 class text(dom_tag):
-  '''
+    """
   Just a string. Useful for inside context managers
-  '''
-  is_pretty = False
-  is_inline = True
+  """
+    is_pretty = False
+    is_inline = True
 
-  def __init__(self, _text, escape=True):
-    super(text, self).__init__()
-    self.escape = escape
-    if escape:
-      self.text = str_escape(_text)
-    else:
-      self.text = _text
+    def __init__(self, _text, escape=True):
+        """Initialize text node"""
+        super(text, self).__init__()
+        self._text = _text
+        self.escape = escape
 
-  def _render(self, sb, *a, **kw):
-    sb.append(self.text)
-    return sb
+    def _render(self, sb, *a, **kw):
+        t = '' if self._text is None else self._text
+        if self.escape:
+            t = escape(str(t))
+        else:
+            t = str(t)
+        sb.append(t)
 
 
 def raw(s):
