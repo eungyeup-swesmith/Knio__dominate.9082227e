@@ -326,7 +326,7 @@ class feDisplacementMap(svg_tag):
   pass
 
 class feFlood(svg_tag):
-  pass
+  is_single = True
 
 class feGaussianBlur(svg_tag):
   pass
