@@ -503,7 +503,7 @@ class cite(html_tag):
   essay, a poem, a score, a song, a script, a film, a TV show, a game, a
   sculpture, a painting, a theatre production, a play, an opera, a musical, an
   exhibition, a legal case report, etc). This can be a work that is being
-  quoted or referenced in detail (i.e. a citation), or it can just be a work
+  quoted or referenced in detail (i.e. a citation), or it can just a work
   that is mentioned in passing.
   '''
   pass
@@ -597,7 +597,6 @@ class sup(html_tag):
 
 
 class i(html_tag):
-  is_inline = True
   '''
   The i element represents a span of text in an alternate voice or mood, or
   otherwise offset from the normal prose in a manner indicating a different

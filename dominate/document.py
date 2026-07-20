@@ -27,16 +27,15 @@ except NameError: # py3
 
 class document(tags.html):
   tagname = 'html'
-  def __init__(self, title='Dominate', doctype='<!DOCTYPE html>', *a, **kw):
+  def __init__(self, title='Dominate', doctype='<!DOCTYPE html>'):
     '''
     Creates a new document instance. Accepts `title` and `doctype`
     '''
-    super(document, self).__init__(*a, **kw)
+    super(document, self).__init__()
     self.doctype    = doctype
     self.head       = super(document, self).add(tags.head())
     self.body       = super(document, self).add(tags.body())
-    if title is not None:
-      self.title_node = self.head.add(tags.title(title))
+    self.title_node = self.head.add(tags.title(title))
     with self.body:
       self.header   = util.container()
       self.main     = util.container()

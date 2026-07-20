@@ -46,7 +46,8 @@ class dom1core(object):
       raise ValueError('Multiple tags with id "%s".' % id)
     elif results:
       return results[0]
-    return None
+    else:
+      return None
 
   def getElementsByTagName(self, name):
     '''
@@ -54,7 +55,8 @@ class dom1core(object):
     '''
     if isinstance(name, basestring):
       return self.get(name.lower())
-    return None
+    else:
+      return None
 
   def appendChild(self, obj):
     '''

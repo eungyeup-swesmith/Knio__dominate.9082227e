@@ -8,7 +8,7 @@ the License, or (at your option) any later version.
 
 Dominate is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+MERCHANTABILITY or FITNESS A PARTICULAR PURPOSE.  See the
 GNU Lesser General Public License for more details.
 
 You should have received a copy of the GNU Lesser General
@@ -119,6 +119,7 @@ class dom_tag(object):
     self.attributes = {}
     self.children   = []
     self.parent     = None
+    self.document   = None
 
     # Does not insert newlines on all children if True (recursive attribute)
     self.is_inline = kwargs.pop('__inline', self.is_inline)
@@ -205,6 +206,19 @@ class dom_tag(object):
   __delitem__ = delete_attribute
 
 
+  def setdocument(self, doc):
+    '''
+    Creates a reference to the parent document to allow for partial-tree
+    validation.
+    '''
+    # assume that a document is correct in the subtree
+    if self.document != doc:
+      self.document = doc
+      for i in self.children:
+        if not isinstance(i, dom_tag): return
+        i.setdocument(doc)
+
+
   def add(self, *args):
     '''
     Add new child tags.
@@ -224,6 +238,7 @@ class dom_tag(object):
           s.used.add(obj)
         self.children.append(obj)
         obj.parent = self
+        obj.setdocument(self.document)
 
       elif isinstance(obj, dict):
         for attr, value in obj.items():
