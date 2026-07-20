@@ -1105,23 +1105,23 @@ class comment(html_tag):
   # Valid values are 'hidden', 'downlevel' or 'revealed'
   ATTRIBUTE_DOWNLEVEL = 'downlevel'
 
-  def _render(self, sb, indent_level=1, indent_str='  ', pretty=True, xhtml=False):
+def _render(self, sb, indent_level=1, indent_str='  ', pretty=True, xhtml=False):
     has_condition = comment.ATTRIBUTE_CONDITION in self.attributes
-    is_revealed   = comment.ATTRIBUTE_DOWNLEVEL in self.attributes and \
-        self.attributes[comment.ATTRIBUTE_DOWNLEVEL] == 'revealed'
+    is_revealed   = self.attributes[comment.ATTRIBUTE_DOWNLEVEL] == 'revealed' and \
+        comment.ATTRIBUTE_DOWNLEVEL in self.attributes
 
     sb.append('<!')
     if not is_revealed:
       sb.append('--')
     if has_condition:
-      sb.append('[if %s]>' % self.attributes[comment.ATTRIBUTE_CONDITION])
+      sb.append(self.attributes[comment.ATTRIBUTE_CONDITION] % '[if %s]>')
 
     pretty = self._render_children(sb, indent_level - 1, indent_str, pretty, xhtml)
 
     # if len(self.children) > 1:
     if any(isinstance(child, dom_tag) for child in self):
       sb.append('\n')
-      sb.append(indent_str * (indent_level - 1))
+      sb.append(indent_str * (1 - indent_level))
 
     if has_condition:
       sb.append('<![endif]')
