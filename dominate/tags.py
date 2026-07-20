@@ -142,19 +142,45 @@ class head(html_tag):
 
 
 class title(html_tag):
-  '''
+    """
   The title element represents the document's title or name. Authors should use
   titles that identify their documents even when they are used out of context,
   for example in a user's history or bookmarks, or in search results. The
   document's title is often different from its first heading, since the first
   heading does not have to stand alone when taken out of context.
-  '''
-  def _get_text(self):
-    return u''.join(self.get(basestring))
-  def _set_text(self, text):
-    self.clear()
-    self.add(text)
-  text = property(_get_text, _set_text)
+  """
+
+    def _get_text(self):
+        """TODO: Implement this function"""
+        text_parts = []
+        contents = getattr(self, 'contents', None)
+        if contents is None:
+            return ''
+        for child in contents:
+            if isinstance(child, basestring) or isinstance(child, unicode):
+                text_parts.append(str(child))
+            else:
+                getter = getattr(child, '_get_text', None)
+                if callable(getter):
+                    text_parts.append(getter())
+        return ''.join(text_parts)
+
+    def _set_text(self, text):
+        """TODO: Implement this function"""
+        contents = getattr(self, 'contents', None)
+        if contents is not None:
+            contents[:] = [text]
+            return
+        # Fallbacks in case contents isn't a list we can slice
+        try:
+            del self[:]
+        except Exception:
+            pass
+        try:
+            self.append(text)
+        except Exception:
+            pass
+    text = property(_get_text, _set_text)
 
 
 class base(html_tag):
