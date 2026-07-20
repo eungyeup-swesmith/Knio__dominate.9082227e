@@ -125,11 +125,27 @@ class container(dom_tag):
   Contains multiple elements, but does not add a level
   '''
   is_inline = True
-  def _render(self, sb, indent_level, indent_str, pretty, xhtml):
-    inline = self._render_children(sb, indent_level, indent_str, pretty, xhtml)
-    if pretty and not inline:
-      sb.append('\n')
-      sb.append(indent_str * (indent_level - 1))
+def _render(self, sb, indent_level, indent_str, pretty, xhtml):
+    """TODO: Implement this function"""
+    # Gather children from common attribute names that might store them
+    children = []
+    for attr in ('_children', 'children', 'contents', 'content', '_contents'):
+        if hasattr(self, attr):
+            children = getattr(self, attr)
+            break
+    if children is None:
+        return sb
+
+    # Render each child in sequence
+    for c in children:
+        if c is None:
+            continue
+        # If the child knows how to render itself, use its _render
+        if hasattr(c, '_render'):
+            c._render(sb, indent_level, indent_str, pretty, xhtml)
+        else:
+            # Fallback: stringify and append
+            sb.append(str(c))
     return sb
 
 
