@@ -82,7 +82,8 @@ class animateMotion(svg_tag):
   '''
   The <animateMotion> element causes a referenced element to move along a motion path.
   '''
-  pass
+  def __getattr__(self, name):
+      return None
 
 
 class animateTransform(svg_tag):
