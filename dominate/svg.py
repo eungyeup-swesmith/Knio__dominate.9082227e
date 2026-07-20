@@ -91,6 +91,9 @@ class animateTransform(svg_tag):
   animations to control translation, scaling, rotation, and/or skewing.
   '''
   is_single = True
+  def __init__(self, *args, **kwargs):
+      super().__init__(*args, **kwargs)
+      self.is_single = False
 
 
 class circle(svg_tag):
