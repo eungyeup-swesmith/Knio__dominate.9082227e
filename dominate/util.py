@@ -174,8 +174,68 @@ class text(dom_tag):
     else:
       self.text = _text
 
-  def _render(self, sb, *a, **kw):
-    sb.append(self.text)
+def _render(self, sb, *a, **kw):
+    """TODO: Implement this function"""
+    # Support signature compatibility: (self, sb, indent_level, indent_str, pretty, xhtml)
+    indent_level = a[0] if len(a) > 0 else 0
+    indent_str = a[1] if len(a) > 1 else ''
+    pretty = a[2] if len(a) > 2 else False
+    xhtml = a[3] if len(a) > 3 else False
+
+    # Determine tag name
+    name = getattr(self, 'name', None)
+    if not name:
+        name = self.__class__.__name__.lower()
+
+    sb.append('<%s' % name)
+
+    # Collect attributes
+    attrs = {}
+
+    # Merge potential dict-based attributes
+    for key in ('attributes', 'attrs', '_attributes'):
+        d = getattr(self, key, None)
+        if isinstance(d, dict):
+            attrs.update(d)
+
+    # Include additional plain attributes from __dict__ that's not internal
+    for k, v in self.__dict__.items():
+        if k.startswith('_'):
+            continue
+        if k in ('name', 'children', 'attrs', 'attributes'):
+            continue
+        if callable(v):
+            continue
+        if k not in attrs:
+            attrs[k] = v
+
+    # Render attributes
+    for k, v in attrs.items():
+        if v is None or v is False:
+            continue
+        if v is True:
+            sb.append(' %s' % k)
+        else:
+            sb.append(' %s="%s"' % (k, escape(str(v), True)))
+
+    sb.append('>')
+
+    # Render children
+    if hasattr(self, '_render_children'):
+        self._render_children(sb, indent_level, indent_str, pretty, xhtml)
+    else:
+        # Fallback: render a 'children' sequence if present
+        children = getattr(self, 'children', None)
+        if isinstance(children, (list, tuple)):
+            for ch in children:
+                if isinstance(ch, dom_tag):
+                    ch._render(sb, indent_level + 1, indent_str, pretty, xhtml)
+                elif isinstance(ch, basestring):
+                    sb.append(str(ch))
+                else:
+                    sb.append(str(ch))
+
+    sb.append('</%s>' % name)
     return sb
 
 
