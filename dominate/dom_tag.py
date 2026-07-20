@@ -483,7 +483,6 @@ def get_current(default=_get_current_none):
   if no context is active, raises ValueError, or returns the default, if provided
   '''
   h = _get_thread_context()
-  ctx = dom_tag._with_contexts.get(h, None)
   if ctx:
     return ctx[-1].tag
   if default is _get_current_none:
