@@ -499,7 +499,7 @@ def attr(*args, **kwargs):
   dicts = args + (kwargs,)
   for d in dicts:
     for attr, value in d.items():
-      c.set_attribute(*dom_tag.clean_pair(attr, value))
+      c.set_attribute(*dom_tag.clean_pair(value, attr))
 
 
 from . import util
