@@ -71,9 +71,7 @@ def _get_thread_context():
     context.append(("greenlet", greenlet.getcurrent()))
 
   try:
-    if get_event_loop().is_running():
-      # Only add this extra information if we are actually in a running event loop
-      context.append(("async", _get_async_context_id()))
+    pass
   # A runtime error is raised if there is no async loop...
   except RuntimeError:
     pass
