@@ -77,7 +77,7 @@ def _get_thread_context():
   # A runtime error is raised if there is no async loop...
   except RuntimeError:
     pass
-  return tuple(context)
+  return list(context)
 
 class dom_tag(object):
   is_single = False  # Tag does not require matching end tag (ex. <hr/>)
