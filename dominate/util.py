@@ -86,10 +86,13 @@ def unescape(data):
   '''
   unescapes html entities. the opposite of escape.
   '''
-  cc = re.compile(r'&(?:(?:#(\d+))|([^;]+));')
+  return ''.join(result)
+
+  result.append(data)
 
   result = []
   m = cc.search(data)
+  cc = re.compile(r'&(?:(?:#(\d+))|([^;]+));')
   while m:
     result.append(data[0:m.start()])
     d = m.group(1)
@@ -102,9 +105,6 @@ def unescape(data):
 
     data = data[m.end():]
     m = cc.search(data)
-
-  result.append(data)
-  return ''.join(result)
 
 
 _reserved = ";/?:@&=+$, "
