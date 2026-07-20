@@ -1105,28 +1105,108 @@ class comment(html_tag):
   # Valid values are 'hidden', 'downlevel' or 'revealed'
   ATTRIBUTE_DOWNLEVEL = 'downlevel'
 
-  def _render(self, sb, indent_level=1, indent_str='  ', pretty=True, xhtml=False):
-    has_condition = comment.ATTRIBUTE_CONDITION in self.attributes
-    is_revealed   = comment.ATTRIBUTE_DOWNLEVEL in self.attributes and \
-        self.attributes[comment.ATTRIBUTE_DOWNLEVEL] == 'revealed'
+def _render(self, sb, indent_level=1, indent_str='  ', pretty=True, xhtml=False
+    ):
+    """Render the tag and its contents into the provided string builder (sb)."""
+    # Determine tag name from class name, handling name adjustments like 'time_' -> 'time'
+    cls_name = self.__class__.__name__
+    if cls_name.endswith('_'):
+        tag_name = cls_name[:-1].lower()
+    else:
+        tag_name = cls_name.lower()
 
-    sb.append('<!')
-    if not is_revealed:
-      sb.append('--')
-    if has_condition:
-      sb.append('[if %s]>' % self.attributes[comment.ATTRIBUTE_CONDITION])
+    # Try to fetch attributes from common attribute containers
+    attrs = {}
+    for candidate in ('attributes', 'attrs', '_attributes', '_attrs'):
+        if hasattr(self, candidate):
+            val = getattr(self, candidate)
+            if isinstance(val, dict):
+                attrs = val
+            break
 
-    pretty = self._render_children(sb, indent_level - 1, indent_str, pretty, xhtml)
+    # Build opening tag
+    if pretty:
+        sb.append(indent_str * indent_level)
+    sb.append('<' + tag_name)
 
-    # if len(self.children) > 1:
-    if any(isinstance(child, dom_tag) for child in self):
-      sb.append('\n')
-      sb.append(indent_str * (indent_level - 1))
+    # Render attributes if any
+    if isinstance(attrs, dict):
+        for k, v in attrs.items():
+            if v is None:
+                continue
+            attr_name = str(k).replace('_', '-')
+            if isinstance(v, bool) and v:
+                sb.append(' ' + attr_name)
+            else:
+                sb.append(' %s="%s"' % (attr_name, v))
 
-    if has_condition:
-      sb.append('<![endif]')
-    if not is_revealed:
-      sb.append('--')
+    # Handle single/self-closing tags
+    if getattr(self, 'is_single', False):
+        sb.append(' />' if xhtml else '>')
+        if pretty:
+            sb.append('\n')
+        return
+
     sb.append('>')
 
-    return sb
+    # Gather children/content
+    children = []
+
+    # If the object is itself iterable, try to collect children
+    try:
+        for child in self:
+            children.append(child)
+    except TypeError:
+        pass
+
+    # Also include a possible explicit contents attribute
+    if hasattr(self, 'contents') and self.contents:
+        try:
+            children.extend(self.contents)
+        except TypeError:
+            pass
+
+    # Special-case: comment tag rendering
+    if tag_name == 'comment':
+        inner_parts = []
+        for c in children:
+            if isinstance(c, basestring):
+                inner_parts.append(c)
+            else:
+                inner_parts.append(str(c))
+        inner_text = ''.join(inner_parts)
+        if pretty:
+            sb.append('')
+        sb.append('<!--%s-->' % inner_text)
+        if pretty:
+            sb.append('\n')
+        return
+
+    # Render children
+    if pretty and len(children) > 0:
+        sb.append('\n')
+
+    for idx, child in enumerate(children):
+        is_last = (idx == len(children) - 1)
+        if isinstance(child, basestring):
+            if pretty:
+                sb.append(indent_str * (indent_level + 1))
+            sb.append(child)
+            if pretty and not is_last:
+                sb.append('\n')
+        else:
+            # If child has its own _render, use it
+            if hasattr(child, '_render'):
+                child._render(sb, indent_level + 1, indent_str, pretty, xhtml)
+            else:
+                if pretty:
+                    sb.append(indent_str * (indent_level + 1))
+                sb.append(str(child))
+                if pretty and not is_last:
+                    sb.append('\n')
+
+    if pretty:
+        sb.append(indent_str * indent_level)
+    sb.append('</%s>' % tag_name)
+    if pretty:
+        sb.append('\n')
