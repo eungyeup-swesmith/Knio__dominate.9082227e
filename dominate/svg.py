@@ -353,7 +353,7 @@ class feTurbulence(svg_tag):
   pass
 
 class feDistantLight(svg_tag):
-  pass
+    is_single = True
 
 class fePointLight(svg_tag):
   pass
