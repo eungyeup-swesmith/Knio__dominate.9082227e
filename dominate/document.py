@@ -72,5 +72,27 @@ class document(tags.html):
       sb.append('\n')
     return super(document, self)._render(sb, *args, **kwargs)
 
-  def __repr__(self):
-    return '<dominate.document "%s">' % self.title
+def __repr__(self):
+    """TODO: Implement this function"""
+    doctype = getattr(self, 'doctype', None)
+    title = None
+    # Try to get title from title_node if it exists
+    if hasattr(self, 'title_node'):
+        try:
+            title = self.title_node.text
+        except Exception:
+            title = None
+    # Fallback to using the title property if available
+    if title is None:
+        try:
+            if hasattr(self, 'title'):
+                title = self.title
+        except Exception:
+            title = None
+
+    if title is not None:
+        return "<document doctype={!r} title={!r}>".format(doctype, title)
+    elif doctype is not None:
+        return "<document doctype={!r}>".format(doctype)
+    else:
+        return "<document>"
