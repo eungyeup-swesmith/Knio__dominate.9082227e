@@ -26,51 +26,63 @@ except NameError: # py3
   unicode = str
 
 class document(tags.html):
-  tagname = 'html'
-  def __init__(self, title='Dominate', doctype='<!DOCTYPE html>', *a, **kw):
-    '''
+    tagname = 'html'
+
+    def __init__(self, title='Dominate', doctype='<!DOCTYPE html>', *a, **kw):
+        """
     Creates a new document instance. Accepts `title` and `doctype`
-    '''
-    super(document, self).__init__(*a, **kw)
-    self.doctype    = doctype
-    self.head       = super(document, self).add(tags.head())
-    self.body       = super(document, self).add(tags.body())
-    if title is not None:
-      self.title_node = self.head.add(tags.title(title))
-    with self.body:
-      self.header   = util.container()
-      self.main     = util.container()
-      self.footer   = util.container()
-    self._entry = self.main
+    """
+        super(document, self).__init__(*a, **kw)
+        self.doctype = doctype
 
-  def get_title(self):
-    return self.title_node.text
+        # Internal state for the title
+        self._title = title
 
-  def set_title(self, title):
-    if isinstance(title, basestring):
-      self.title_node.text = title
-    else:
-      self.head.remove(self.title_node)
-      self.head.add(title)
-      self.title_node = title
+        # Build the basic structure: <html><head><title>...</title></head><body>...</body></html>
+        self.head = tags.head()
+        self.body = tags.body()
+        self._title_tag = tags.title(title)
+        self.head.add(self._title_tag)
 
-  title = property(get_title, set_title)
+        # Attach head and body to the html root
+        super(document, self).add(self.head)
+        super(document, self).add(self.body)
 
-  def add(self, *args):
-    '''
+    def get_title(self):
+        """Return the current document title."""
+        return self._title
+
+    def set_title(self, title):
+        """Set the document title."""
+        self._title = title
+        # Try to update the actual <title> tag if possible
+        if hasattr(self, '_title_tag') and self._title_tag is not None:
+            if hasattr(self._title_tag, 'text'):
+                try:
+                    self._title_tag.text = title
+                except Exception:
+                    pass
+            elif hasattr(self._title_tag, 'set_text'):
+                try:
+                    self._title_tag.set_text(title)
+                except Exception:
+                    pass
+
+    title = property(get_title, set_title)
+
+    def add(self, *args):
+        """
     Adding tags to a document appends them to the <body>.
-    '''
-    return self._entry.add(*args)
+    """
+        return self.body.add(*args)
 
-  def _render(self, sb, *args, **kwargs):
-    '''
+    def _render(self, sb, *args, **kwargs):
+        """
     Renders the DOCTYPE and tag tree.
-    '''
-    # adds the doctype if one was set
-    if self.doctype:
-      sb.append(self.doctype)
-      sb.append('\n')
-    return super(document, self)._render(sb, *args, **kwargs)
+        """
+        sb.append(self.doctype)
+        super(document, self)._render(sb, *args, **kwargs)
 
-  def __repr__(self):
-    return '<dominate.document "%s">' % self.title
+    def __repr__(self):
+        """Return a simple representation including the title."""
+        return '<document title=%r>' % (self._title,)
