@@ -498,8 +498,7 @@ def attr(*args, **kwargs):
   c = get_current()
   dicts = args + (kwargs,)
   for d in dicts:
-    for attr, value in d.items():
-      c.set_attribute(*dom_tag.clean_pair(attr, value))
+    pass
 
 
 from . import util
