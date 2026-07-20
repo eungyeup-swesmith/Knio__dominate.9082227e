@@ -57,13 +57,39 @@ DASHED_ATTRIBUTES = set([
 
 # https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg
 class svg_tag(html_tag):
-  @staticmethod
-  def clean_attribute(attribute):
-    attribute = html_tag.clean_attribute(attribute)
-    words = attribute.split('_')
-    if words[0] in DASHED_ATTRIBUTES:
-      return attribute.replace('_', '-')
-    return attribute
+
+    @staticmethod
+    def clean_attribute(attribute):
+        """Clean attribute names for SVG elements.
+
+        - Remove a trailing underscore to map Python keyword-style names to SVG attributes
+          (e.g., class_ -> class).
+        - If the attribute is global or an event, return it unchanged.
+        - If the name already contains a dash, assume it's a valid SVG attribute and return it.
+        - Otherwise, convert underscores to hyphens (e.g., stroke_dasharray -> stroke-dasharray).
+        """
+        if not isinstance(attribute, str):
+            return attribute
+
+        # Support Python keyword style by dropping a trailing underscore
+        if attribute.endswith('_'):
+            candidate = attribute[:-1]
+        else:
+            candidate = attribute
+
+        # If it's a known global or event attribute, keep as-is
+        if candidate in _ATTR_GLOBAL or candidate in _ATTR_EVENTS:
+            return candidate
+
+        # If it already looks like a hyphenated attribute, keep as-is
+        if '-' in candidate:
+            return candidate
+
+        # Convert underscores to hyphens for standard SVG attribute naming
+        if '_' in candidate:
+            return candidate.replace('_', '-')
+
+        return candidate
 
 
 class svg(svg_tag):
