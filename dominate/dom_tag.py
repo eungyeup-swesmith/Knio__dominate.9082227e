@@ -63,21 +63,33 @@ def _get_async_context_id():
   return async_context_id.get()
 
 def _get_thread_context():
-  context = [threading.current_thread()]
-  # Tag extra content information with a name to make sure
-  # a greenlet.getcurrent() == 1 doesn't get confused with a
-  # a _get_thread_context() == 1.
-  if greenlet:
-    context.append(("greenlet", greenlet.getcurrent()))
+    """TODO: Implement this function"""
+    # Base: current thread identifier
+    try:
+        thread_id = threading.get_ident()
+    except AttributeError:
+        # Python 2 fallback
+        thread_id = threading.current_thread().ident
 
-  try:
-    if get_event_loop().is_running():
-      # Only add this extra information if we are actually in a running event loop
-      context.append(("async", _get_async_context_id()))
-  # A runtime error is raised if there is no async loop...
-  except RuntimeError:
-    pass
-  return tuple(context)
+    key_parts = [thread_id]
+
+    # Include a per-greenlet identifier if greenlets are used
+    if greenlet is not None:
+        try:
+            g = greenlet.getcurrent()
+            key_parts.append(id(g))
+        except Exception:
+            pass
+
+    # Include async context id if an async context is active
+    try:
+        ac_id = async_context_id.get(None)
+    except Exception:
+        ac_id = None
+    if ac_id is not None:
+        key_parts.append(ac_id)
+
+    return tuple(key_parts)
 
 class dom_tag(object):
   is_single = False  # Tag does not require matching end tag (ex. <hr/>)
