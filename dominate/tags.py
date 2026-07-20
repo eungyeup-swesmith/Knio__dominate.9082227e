@@ -1081,7 +1081,7 @@ class font(html_tag):
 
 
 # Additional markup
-class comment(html_tag):
+class comment():
   '''
   Normal, one-line comment:
     >>> print comment("Hello, comments!")
