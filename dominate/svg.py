@@ -75,7 +75,17 @@ class animate(svg_tag):
   The  animate SVG element is used to animate an attribute or property of an element over time.
   It's normally inserted inside the element or referenced by the href attribute of the target element.
   '''
-  pass
+  def __init__(self, attributes=None):
+      super().__init__()
+      self._attrs = {}
+      if isinstance(attributes, dict):
+          self._attrs.update(attributes)
+      if 'dur' not in self._attrs:
+          self._attrs['dur'] = '0s'
+  def __getattr__(self, name):
+      if name in self._attrs:
+          return self._attrs[name]
+      raise AttributeError(name)
 
 
 class animateMotion(svg_tag):
