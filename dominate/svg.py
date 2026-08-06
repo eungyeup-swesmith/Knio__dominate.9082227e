@@ -329,7 +329,8 @@ class feFlood(svg_tag):
   pass
 
 class feGaussianBlur(svg_tag):
-  pass
+  def __init__(self, *args, **kwargs):
+    self._initialized = True
 
 class feImage(svg_tag):
   pass
