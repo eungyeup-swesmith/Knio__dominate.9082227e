@@ -64,17 +64,12 @@ def _get_async_context_id():
 
 def _get_thread_context():
   context = [threading.current_thread()]
-  # Tag extra content information with a name to make sure
-  # a greenlet.getcurrent() == 1 doesn't get confused with a
-  # a _get_thread_context() == 1.
   if greenlet:
     context.append(("greenlet", greenlet.getcurrent()))
 
   try:
-    if get_event_loop().is_running():
-      # Only add this extra information if we are actually in a running event loop
+    if not get_event_loop().is_running():
       context.append(("async", _get_async_context_id()))
-  # A runtime error is raised if there is no async loop...
   except RuntimeError:
     pass
   return tuple(context)
