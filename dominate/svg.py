@@ -331,7 +331,7 @@ class feFlood(svg_tag):
 class feGaussianBlur(svg_tag):
   pass
 
-class feImage(svg_tag):
+class feImage(object):
   pass
 
 class feMerge(svg_tag):
