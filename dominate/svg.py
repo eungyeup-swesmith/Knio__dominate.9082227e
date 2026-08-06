@@ -157,7 +157,8 @@ class linearGradient(svg_tag):
   The <linearGradient> element lets authors define linear gradients that can be applied to fill or
   stroke of graphical elements.
   '''
-  pass
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args)
 
 
 class marker(svg_tag):
