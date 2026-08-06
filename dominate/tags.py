@@ -60,7 +60,7 @@ class html_tag(dom_tag, dom1core):
     '''
     Creates a new html tag instance.
     '''
-    super(html_tag, self).__init__(*args, **kwargs)
+    super(html_tag, self).__init__(*args)
 
 
   # def validate(self):
