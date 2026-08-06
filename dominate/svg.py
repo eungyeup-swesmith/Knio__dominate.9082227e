@@ -217,7 +217,8 @@ class path(svg_tag):
   '''
   A path element for svg containers
   '''
-  pass
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args)
 
 
 class rect(svg_tag):
