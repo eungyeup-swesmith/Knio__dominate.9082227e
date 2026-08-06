@@ -290,7 +290,8 @@ class use(svg_tag):
   '''
   The <use> element takes nodes from within the SVG document, and duplicates them somewhere else.
   '''
-  pass
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args)
 
 
 class view(svg_tag):
