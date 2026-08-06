@@ -202,7 +202,8 @@ class polyline(svg_tag):
   '''
   A polyline element for svg containers
   '''
-  pass
+  def __init__(self, *args, **kwargs):
+    super().__init__()
 
 
 class radialGradient(svg_tag):
