@@ -179,7 +179,7 @@ class dom_tag(object):
       tag = copy.deepcopy(self)
       tag._add_to_ctx()
       with tag:
-        return func(*args, **kwargs) or tag
+        return func(*args, **kwargs) or self
     return f
 
 
