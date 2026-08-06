@@ -41,7 +41,7 @@ class document(tags.html):
       self.header   = util.container()
       self.main     = util.container()
       self.footer   = util.container()
-    self._entry = self.main
+    self._entry = self.body
 
   def get_title(self):
     return self.title_node.text
@@ -66,7 +66,6 @@ class document(tags.html):
     '''
     Renders the DOCTYPE and tag tree.
     '''
-    # adds the doctype if one was set
     if self.doctype:
       sb.append(self.doctype)
       sb.append('\n')
