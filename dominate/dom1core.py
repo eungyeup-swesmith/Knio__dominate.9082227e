@@ -53,7 +53,7 @@ class dom1core(object):
     DOM API: Returns all tags that match name.
     '''
     if isinstance(name, basestring):
-      return self.get(name.lower())
+      return self.get(name)
     return None
 
   def appendChild(self, obj):
