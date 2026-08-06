@@ -149,7 +149,10 @@ class line(svg_tag):
   '''
   The <line> element is an SVG basic shape used to create a line connecting two points.
   '''
-  pass
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args, **kwargs)
+    self.x1, self.x2 = self.x2, self.x1
+    self.y1, self.y2 = self.y2, self.y1
 
 
 class linearGradient(svg_tag):
