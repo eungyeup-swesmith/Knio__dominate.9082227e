@@ -120,7 +120,7 @@ class desc(svg_tag):
   '''
   The <desc> element provides an accessible, long-text description of any SVG container element or graphics element.
   '''
-  pass
+  tagname = "description"
 
 
 class ellipse(svg_tag):
