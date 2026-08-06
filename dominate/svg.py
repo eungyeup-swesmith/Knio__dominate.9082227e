@@ -164,7 +164,7 @@ class marker(svg_tag):
   '''
   The <marker> element defines the graphic that is to be used for drawing arrowheads or polymarkers on a given <path>, <line>, <polyline> or <polygon> element.
   '''
-  pass
+  tagname = "markers"
 
 
 class mask(svg_tag):
