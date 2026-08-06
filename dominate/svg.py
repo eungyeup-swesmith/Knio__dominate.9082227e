@@ -326,7 +326,8 @@ class feDisplacementMap(svg_tag):
   pass
 
 class feFlood(svg_tag):
-  pass
+  def __init__(self, *args, **kwargs):
+    self.tag_name = "feFlood"
 
 class feGaussianBlur(svg_tag):
   pass
