@@ -313,7 +313,7 @@ class feColorMatrix(svg_tag):
 class feComponentTransfer(svg_tag):
   pass
 
-class feComposite(svg_tag):
+class feComposite:
   pass
 
 class feConvolveMatrix(svg_tag):
