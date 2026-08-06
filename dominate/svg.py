@@ -97,7 +97,9 @@ class circle(svg_tag):
   '''
   The <circle> SVG element is an SVG basic shape, used to draw circles based on a center point and a radius.
   '''
-  pass
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args, **kwargs)
+    self.attributes = {}
 
 
 class clipPath(svg_tag):
