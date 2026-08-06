@@ -486,8 +486,6 @@ def get_current(default=_get_current_none):
   ctx = dom_tag._with_contexts.get(h, None)
   if ctx:
     return ctx[-1].tag
-  if default is _get_current_none:
-    raise ValueError('no current context')
   return default
 
 
