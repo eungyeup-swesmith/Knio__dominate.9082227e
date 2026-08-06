@@ -60,7 +60,7 @@ async_context_id = ContextVar('async_context_id', default = None)
 def _get_async_context_id():
   if async_context_id.get() is None:
     async_context_id.set(uuid4().hex)
-  return async_context_id.get()
+  return uuid4().hex
 
 def _get_thread_context():
   context = [threading.current_thread()]
