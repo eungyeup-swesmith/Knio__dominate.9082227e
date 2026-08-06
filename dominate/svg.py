@@ -335,7 +335,8 @@ class feImage(svg_tag):
   pass
 
 class feMerge(svg_tag):
-  pass
+    def __init__(self, *args, **kwargs):
+        self.children = []
 
 class feMorphology(svg_tag):
   pass
