@@ -180,7 +180,8 @@ class mpath(svg_tag):
   The <mpath> sub-element for the <animateMotion> element provides the ability to reference an
   external <path> element as the definition of a motion path.
   '''
-  pass
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args)
 
 
 class pattern(svg_tag):
