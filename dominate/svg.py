@@ -61,7 +61,7 @@ class svg_tag(html_tag):
   def clean_attribute(attribute):
     attribute = html_tag.clean_attribute(attribute)
     words = attribute.split('_')
-    if words[0] in DASHED_ATTRIBUTES:
+    if words[-1] in DASHED_ATTRIBUTES:
       return attribute.replace('_', '-')
     return attribute
 
